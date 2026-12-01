@@ -1,0 +1,280 @@
+/*
+ * The pieces of the game: side columns and cards, the grid with its rings and crosses, the hearts and the time, the
+ * swatches, the menu and How to play. Colors come from the looked-up colors in app.css.
+ *
+ * The cells, the swatch halves and the confetti get their fill in code: those are the colors of the game. Never give a
+ * cell a style here; the swatches and the confetti only get outlines. Sizes the layout computes with (cell size, ring
+ * widths, column widths) are constants in the Java classes.
+ */
+
+/* ---------------------------------------------------------------- side columns and cards */
+
+/* smaller than GuessFX's 48px: the longer name has to fit the 400px column, also in wider fonts (Linux) */
+.app-title {
+    -fx-font-size: 42px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -c-accent;
+}
+
+.section-title {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+}
+
+.card {
+    -fx-background-color: -c-panel;
+    -fx-background-radius: 16;
+    -fx-border-color: -c-panel-border;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 16;
+    -fx-padding: 18 22 20 22;
+}
+
+.card-title {
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+}
+
+.card-text {
+    -fx-font-size: 23px;
+}
+
+/* the line under a big number: the unit of the difference */
+.card-caption {
+    -fx-font-size: 22px;
+    -fx-text-fill: -c-text-dim;
+}
+
+/* a number to read at a glance: the difference, the time left */
+.big-value {
+    -fx-font-size: 52px;
+    -fx-font-weight: bold;
+}
+
+/* ---------------------------------------------------------------- status card */
+
+.status-title {
+    -fx-font-size: 33px;
+    -fx-font-weight: bold;
+}
+
+.status-good {
+    -fx-text-fill: -c-good;
+}
+
+.status-bad {
+    -fx-text-fill: -c-danger;
+}
+
+.status-detail {
+    -fx-font-size: 23px;
+    -fx-text-fill: -c-text-dim;
+}
+
+/* ---------------------------------------------------------------- the grid */
+
+/* the panel around the grid: its color shows in the gaps between the cells */
+.board {
+    -fx-background-color: -c-panel;
+    -fx-background-radius: 20;
+    -fx-border-color: -c-panel-border;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 20;
+    -fx-padding: 20;
+}
+
+.grid:interactive {
+    -fx-cursor: hand;
+}
+
+/* over the covered grid while the game is paused */
+.grid-paused {
+    -fx-font-size: 56px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -c-text-dim;
+}
+
+/* the rings around a cell: a band in the color of the ring, with a white line on its inner edge so it shows on any
+   color. Their widths come from the cell size (GridView), so they are not set here. */
+.ring-band, .ring-line {
+    -fx-fill: transparent;
+}
+
+.ring-line {
+    -fx-stroke: #ffffff;
+}
+
+/* the hover ring: around the cell under the mouse */
+.ring-hover {
+    -fx-stroke: rgba(0, 0, 0, 0.7);
+}
+
+/* the odd cell, found */
+.ring-found {
+    -fx-stroke: -c-good;
+}
+
+/* the odd cell, shown after a time-up, a loss or giving up */
+.ring-reveal {
+    -fx-stroke: -c-danger;
+}
+
+/* the cross on a wrongly picked cell: white with a dark edge, so it shows on any color, the same in both themes */
+.cell-cross {
+    -fx-fill: #ffffff;
+    -fx-stroke: rgba(0, 0, 0, 0.6);
+    -fx-stroke-width: 1.5;
+    -fx-stroke-line-join: round;
+}
+
+/* ---------------------------------------------------------------- lives and time */
+
+.heart {
+    -fx-fill: -c-danger;
+    -fx-stroke: -c-danger;
+    -fx-stroke-width: 2;
+    -fx-stroke-line-join: round;
+}
+
+.heart:lost {
+    -fx-fill: transparent;
+    -fx-stroke: -c-text-dim;
+}
+
+.time-track {
+    -fx-background-color: -c-separator;
+    -fx-background-radius: 7;
+}
+
+.time-fill {
+    -fx-background-color: -c-accent;
+    -fx-background-radius: 7;
+}
+
+.time-card:low .time-fill {
+    -fx-background-color: -c-danger;
+}
+
+.time-card:low .big-value {
+    -fx-text-fill: -c-danger;
+}
+
+/* ---------------------------------------------------------------- swatches (the two colors of a grid) */
+
+.swatch-outline {
+    -fx-fill: transparent;
+    -fx-stroke: -c-panel-border;
+    -fx-stroke-width: 1.5;
+    -fx-arc-width: 16;
+    -fx-arc-height: 16;
+}
+
+.swatch-caption {
+    -fx-font-size: 20px;
+    -fx-text-fill: -c-text-dim;
+}
+
+/* ---------------------------------------------------------------- confetti (a win; its colors are the grids' colors) */
+
+.confetti-piece {
+    -fx-arc-width: 3;
+    -fx-arc-height: 3;
+    -fx-stroke: rgba(0, 0, 0, 0.18);
+    -fx-stroke-width: 1;
+}
+
+/* ---------------------------------------------------------------- menu */
+
+.menu-title {
+    -fx-font-size: 50px;
+    -fx-font-weight: bold;
+}
+
+.result-won {
+    -fx-text-fill: -c-good;
+}
+
+.result-lost {
+    -fx-text-fill: -c-danger;
+}
+
+.result-gave-up {
+    -fx-text-fill: -c-text;
+}
+
+.menu-subtitle {
+    -fx-font-size: 26px;
+    -fx-text-fill: -c-text-dim;
+}
+
+.form-label {
+    -fx-font-size: 26px;
+}
+
+.menu-warning {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -c-danger;
+    -fx-alignment: center;
+    -fx-text-alignment: center;
+}
+
+.version-text {
+    -fx-font-size: 18px;
+    -fx-text-fill: -c-text-dim;
+}
+
+.stepper-button {
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+    -fx-padding: 0;
+    -fx-background-radius: 28, 26.5;
+}
+
+/* the outer buttons that step further ("-5", "+5") */
+.stepper-big {
+    -fx-font-size: 22px;
+}
+
+.stepper-value {
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+}
+
+/* the choice of colors: the chosen one looks like the main button */
+.choice-button {
+    -fx-padding: 12 20 12 20;
+}
+
+.choice-button:selected {
+    -fx-background-color: -c-accent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 12;
+    -fx-text-fill: -c-accent-text;
+    -fx-font-weight: bold;
+}
+
+.choice-button:selected:hover {
+    -fx-background-color: -c-accent-hover;
+}
+
+/* ---------------------------------------------------------------- how to play */
+
+.help-text {
+    -fx-padding: 0 18 12 2;
+}
+
+.help-heading {
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+    -fx-padding: 14 0 2 0;
+}
+
+.help-body {
+    -fx-font-size: 24px;
+}
+
+.help-key {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
